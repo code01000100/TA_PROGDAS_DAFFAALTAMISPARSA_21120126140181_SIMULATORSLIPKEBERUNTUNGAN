@@ -56,7 +56,7 @@ public class Main extends JFrame {
         panelAtas.add(panelInput);
         panelAtas.add(btnTarik);
 
-        // Ini panel tengah untuk banner status dan area hasil slip pada Modul 8 GUI Programming
+        // Ini panel tengah untuk banner status dan area hasil slip yang diberi styling pada Modul 8 GUI Programming
         JPanel panelTengah = new JPanel(new BorderLayout(6, 6));
         panelTengah.setOpaque(false);
 
@@ -82,7 +82,7 @@ public class Main extends JFrame {
         panelTengah.add(lblStatus, BorderLayout.NORTH);
         panelTengah.add(scrollHasil, BorderLayout.CENTER);
 
-        // Ini panel bawah untuk label dan area riwayat penarikan pada Modul 8 GUI Programming
+        // Ini panel bawah untuk label dan area riwayat penarikan yang diberi styling pada Modul 8 GUI Programming
         JPanel panelBawah = new JPanel(new BorderLayout(6, 6));
         panelBawah.setOpaque(false);
 
@@ -106,7 +106,7 @@ public class Main extends JFrame {
         panelBawah.add(lblRiwayat, BorderLayout.NORTH);
         panelBawah.add(scrollRiwayat, BorderLayout.CENTER);
 
-        // Ini untuk menempelkan panel ke frame dan listener untuk memanggil tarikSlip saat tombol diklik pada Modul 8 GUI dan Event Handling
+        // Ini untuk menempelkan panel ke frame dan ini listener untuk memanggil tarikSlip saat tombol diklik pada Modul 8 GUI dan Event Handling
         panel.add(panelAtas, BorderLayout.NORTH);
         panel.add(panelTengah, BorderLayout.CENTER);
         panel.add(panelBawah, BorderLayout.SOUTH);
@@ -115,12 +115,18 @@ public class Main extends JFrame {
         btnTarik.addActionListener(e -> tarikSlip());
     }
 
-    // Ini method tarikSlip untuk cek nama kosong, acak angka 1-100, dan membuat objek slip pada Modul 1 Variabel, Modul 2 Pengkondisian, Modul 4 Method, Modul 5 OOP dan Modul 8 GUI
+    // Ini method tarikSlip untuk cek nama kosong, validasi huruf, acak angka 1-100, dan membuat objek slip pada Modul 1 Variabel, Modul 2 Pengkondisian, Modul 4 Method, Modul 5 OOP dan Modul 8 GUI
     private void tarikSlip() {
         String nama = txtNama.getText().trim();
 
         if (nama.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Nama tidak boleh kosong!");
+            return;
+        }
+
+        // Ini untuk memastikan nama hanya berisi huruf dan spasi tanpa angka atau simbol pada Modul 2 Pengkondisian
+        if (!nama.matches("[a-zA-Z ]+")) {
+            JOptionPane.showMessageDialog(this, "Nama tidak boleh mengandung angka atau simbol!");
             return;
         }
 
